@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Manager</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">📚 SmartLib</div>
+        <div class="controls">
+            <select id="roleSelector">
+                <option value="guest">Guest View</option>
+                <option value="user">User Mode</option>
+                <option value="admin">Admin Mode</option>
+            </select>
+            <input type="text" id="userIdInput" placeholder="User ID (e.g. 101)" style="display:none;">
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1>Discover & Borrow</h1>
+            <p>Your locations-based smart library system.</p>
+        </header>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <section id="adminPanel" class="admin-panel hidden">
+            <div class="card">
+                <h2>Admin: Add New Book</h2>
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Author</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" id="bookStock" value="1" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Book List -->
+        <section class="book-list-section">
+            <div id="loading" class="loading">Loading books...</div>
+            <div id="bookGrid" class="grid">
+                <!-- Books will be injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast hidden">Action Successful</div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
